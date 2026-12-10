@@ -780,7 +780,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
           <h3 class="company-name">Emeis Technologies</h3>
           <span class="company-meta">Jan 2023 &mdash; Feb 2023 &middot; Remote, Noida</span>
         </div>
-        <ol class="roles stagger">
+        <ol class="roles stagger reveal">
           <li class="role">
             <span class="role-dot" aria-hidden="true"></span>
             <div class="role-top">
@@ -1103,6 +1103,11 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
     Array.prototype.forEach.call(box.children, function(kid, i){
       kid.style.setProperty('--i', i);
     });
+  });
+
+  // any .stagger is also a reveal target, else its children stay hidden
+  Array.prototype.forEach.call(document.querySelectorAll('.stagger'), function(box){
+    box.classList.add('reveal');
   });
 
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
