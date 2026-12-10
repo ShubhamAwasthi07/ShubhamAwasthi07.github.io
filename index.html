@@ -1048,30 +1048,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
 <script>
 (function(){
 
-  /* ============================================================
-     VISITOR ANALYTICS
-
-     Put your GoatCounter code between the quotes and stats start
-     working. Leave it empty and nothing is loaded or tracked.
-
-       1. Sign up free at https://www.goatcounter.com
-       2. Choose a code, e.g. shubhamawasthi
-       3. Paste it below
-       4. Your dashboard: https://<code>.goatcounter.com
-
-     GoatCounter sets no cookies and stores no personal data, so no
-     consent banner is needed. Free for personal sites.
-     ============================================================ */
-  var GOATCOUNTER_CODE = 'shubhamportfolio';
-
-  if (GOATCOUNTER_CODE) {
-    var gc = document.createElement('script');
-    gc.async = true;
-    gc.src = '//gc.zgo.at/count.js';
-    gc.setAttribute('data-goatcounter', 'https://' + GOATCOUNTER_CODE + '.goatcounter.com/count');
-    document.head.appendChild(gc);
-  }
-
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var head = document.getElementById('siteHead');
   var onScroll = function(){
@@ -1369,5 +1345,10 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
   }
 })();
 </script>
+<!-- Visitor analytics - dashboard: https://shubhamportfolio.goatcounter.com
+     No cookies, no personal data, so no consent banner is needed. -->
+<script data-goatcounter="https://shubhamportfolio.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
 </body>
 </html>
