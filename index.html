@@ -203,24 +203,29 @@ section{padding:88px 0;scroll-margin-top:72px}
 .card-links{display:flex;gap:16px;font-family:var(--font-mono);font-size:13px;flex:none}
 
 /* ---------- experience ---------- */
-.jobs{counter-reset:job;display:grid;gap:0}
-.job{
-  counter-increment:job;
-  display:grid;grid-template-columns:52px 160px 1fr;gap:20px;
-  padding:26px 0;border-top:1px solid var(--line);
+.company{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px 10px}
+.company-head{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.company-name{font-size:21px}
+.company-meta{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+.roles{position:relative;padding-left:28px;list-style:none;margin:0}
+.roles::before{content:"";position:absolute;left:4px;top:36px;bottom:40px;width:1px;background:var(--line)}
+.role{position:relative;padding:24px 0}
+.role+.role{border-top:1px solid var(--line)}
+.role-dot{position:absolute;left:-28px;top:30px;width:9px;height:9px;border-radius:50%;background:var(--surface);border:2px solid var(--line);box-shadow:0 0 0 4px var(--surface)}
+.role.is-current .role-dot{border-color:var(--accent);background:var(--accent)}
+.role-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:4px}
+.role h4{font-family:var(--font-display);font-size:18px;font-weight:700;margin:0;line-height:1.25}
+.promo{
+  font-family:var(--font-mono);font-size:11px;color:var(--accent);
+  background:var(--accent-soft);border:1px solid rgba(224,155,82,.3);
+  padding:3px 10px;border-radius:999px;letter-spacing:.04em;white-space:nowrap;
 }
-.jobs .job:last-child{border-bottom:1px solid var(--line)}
-.job::before{
-  content:counter(job,decimal-leading-zero);
-  font-family:var(--font-mono);font-size:13px;color:var(--accent);padding-top:3px;
-}
-.job .when{font-family:var(--font-mono);font-size:13px;color:var(--muted);padding-top:3px}
-.job h3{font-size:18px}
-.job h3 .at{color:var(--accent);font-weight:500}
-.job .bullets{margin-top:12px;display:grid;gap:8px;color:var(--muted);font-size:16px;max-width:66ch}
-.job .bullets li{position:relative;padding-left:20px}
-.job .bullets li::before{content:"▸";position:absolute;left:0;color:var(--accent);font-size:13px;top:2px}
-.job .stack{margin-top:14px}
+.role .when{font-family:var(--font-mono);font-size:13px;color:var(--muted);margin-bottom:10px}
+.bullets{display:grid;gap:8px;color:var(--muted);font-size:16px;max-width:66ch}
+.bullets li{position:relative;padding-left:20px}
+.bullets li::before{content:"\25B8";position:absolute;left:0;color:var(--accent);font-size:13px;top:2px}
+.bullets b{color:var(--text);font-weight:600}
+.role .stack{margin-top:14px}
 .resume-line{margin-top:26px;font-family:var(--font-mono);font-size:14px}
 
 /* ---------- contact ---------- */
@@ -263,9 +268,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
 @media (max-width:860px){
   .about-grid{grid-template-columns:1fr;gap:28px}
   .extras{grid-template-columns:1fr}
-  .job{grid-template-columns:38px 1fr;gap:14px}
-  .job .when{grid-column:2;padding-top:0;order:-1}
-  .job::before{grid-row:1 / span 2}
+  .company{padding:22px 20px 6px}
+  .roles{padding-left:22px}
+  .role-dot{left:-22px}
 }
 @media (max-width:620px){
   body{font-size:16px}
@@ -477,12 +482,20 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
   <section id="experience" aria-labelledby="exp-h">
     <div class="wrap">
       <div class="sec-head"><h2 id="exp-h">Experience</h2><span class="rule"></span></div>
-      <ol class="jobs">
+      <div class="company">
+        <div class="company-head">
+          <h3 class="company-name">Aakash Educational Services Limited</h3>
+          <span class="company-meta">Mar 2023 &mdash; Present &middot; Noida, Uttar Pradesh</span>
+        </div>
+        <ol class="roles">
 
-        <li class="job">
-          <p class="when">Nov 2025 &mdash; Present</p>
-          <div>
-            <h3>Software Development Engineer II <span class="at">&middot; Aakash Educational Services</span></h3>
+          <li class="role is-current">
+            <span class="role-dot" aria-hidden="true"></span>
+            <div class="role-top">
+              <h4>Software Development Engineer II</h4>
+              <span class="promo">Promoted from SDE I</span>
+            </div>
+            <p class="when">Nov 2025 &mdash; Present</p>
             <ul class="bullets">
               <li>Engineered production-grade REST APIs in Spring Boot handling <b>60K+ daily requests</b>, with OAuth2/JWT authentication and role-based access control on every endpoint.</li>
               <li>Designed the DB schema and API structure for the Faculty Hiring Portal from scratch &mdash; application tracking, interview scheduling, online assessments and multi-level approvals &mdash; now used by 20K&ndash;25K+ teacher applicants.</li>
@@ -491,33 +504,35 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
               <li>Integrated Kafka event-driven notifications for payment-status updates, decoupling services and improving system resilience.</li>
             </ul>
             <ul class="stack"><li>Spring Boot</li><li>MongoDB</li><li>Redis</li><li>Kafka</li><li>OAuth2</li><li>Mettl API</li></ul>
-          </div>
-        </li>
+          </li>
 
-        <li class="job">
-          <p class="when">Sep 2023 &mdash; Nov 2025</p>
-          <div>
-            <h3>Software Development Engineer I <span class="at">&middot; Aakash Educational Services</span></h3>
+          <li class="role">
+            <span class="role-dot" aria-hidden="true"></span>
+            <div class="role-top">
+              <h4>Software Development Engineer I</h4>
+              <span class="promo">Converted from internship</span>
+            </div>
+            <p class="when">Sep 2023 &mdash; Nov 2025</p>
             <ul class="bullets">
               <li>Built the real-time classroom backend on Node.js, WebSockets and MongoDB, powering live class features with low-latency communication.</li>
               <li>Architected REST APIs on a layered Spring Boot architecture; optimized database queries and logging, improving system performance by <b>~40%</b>.</li>
             </ul>
             <ul class="stack"><li>Node.js</li><li>WebSockets</li><li>MongoDB</li><li>Spring Boot</li></ul>
-          </div>
-        </li>
+          </li>
 
-
-        <li class="job">
-          <p class="when">Mar 2023 &mdash; Sep 2023</p>
-          <div>
-            <h3>Software Engineer Intern <span class="at">&middot; Aakash Educational Services</span></h3>
+          <li class="role">
+            <span class="role-dot" aria-hidden="true"></span>
+            <div class="role-top">
+              <h4>Software Engineer Intern</h4>
+            </div>
+            <p class="when">Mar 2023 &mdash; Sep 2023</p>
             <ul class="bullets">
-              <li>Interned on the backend team and converted to a full-time SDE I role at the end of it, in September 2023.</li>
+              <li>Joined the backend team as an intern and earned a full-time SDE I offer at the end of it.</li>
             </ul>
-          </div>
-        </li>
+          </li>
 
-      </ol>
+        </ol>
+      </div>
 
       <div class="extras">
         <div class="extra">
