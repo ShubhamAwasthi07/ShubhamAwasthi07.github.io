@@ -1194,8 +1194,10 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
         headers: {'Content-Type':'application/json','Accept':'application/json'},
         body: JSON.stringify(accessKey
           ? {access_key:accessKey, name:name, email:mail, message:msg,
+             replyto:mail, from_name:'Portfolio contact form',
              subject:'Portfolio enquiry from ' + name}
-          : {name:name, email:mail, message:msg})
+          : {name:name, email:mail, _replyto:mail, message:msg,
+             _subject:'Portfolio enquiry from ' + name})
       }).then(function(r){
         if (!r.ok) throw new Error(r.status);
         form.reset();
