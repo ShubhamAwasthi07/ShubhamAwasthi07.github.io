@@ -120,9 +120,9 @@ ul{margin:0;padding:0;list-style:none}
 /* ---------- sections ---------- */
 main{position:relative;z-index:1}
 section{padding:88px 0;scroll-margin-top:72px}
-.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:34px}
+.sec-head{display:flex;align-items:center;gap:18px;margin-bottom:34px}
 .sec-head h2{font-size:clamp(26px,4vw,34px)}
-.sec-head .num{font-family:var(--font-mono);font-size:15px;color:var(--accent);flex:none}
+.sec-head .num{display:none}
 .sec-head .rule{height:1px;background:var(--line);flex:1}
 
 /* ---------- hero ---------- */
@@ -328,7 +328,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
   <!-- ============ ABOUT ============ -->
   <section id="about" aria-labelledby="about-h">
     <div class="wrap">
-      <div class="sec-head"><span class="num">01.</span><h2 id="about-h">About</h2><span class="rule"></span></div>
+      <div class="sec-head"><h2 id="about-h">About</h2><span class="rule"></span></div>
       <div class="about-grid">
         <div class="about-copy">
           <p>I&rsquo;m a backend engineer in Noida, currently an <strong>SDE II at Aakash Educational Services</strong>. I work in Java and Spring Boot, designing the REST APIs and microservices that carry <strong>60K+ requests a day</strong> across the platform.</p>
@@ -353,7 +353,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
   <!-- ============ SKILLS ============ -->
   <section id="skills" aria-labelledby="skills-h">
     <div class="wrap">
-      <div class="sec-head"><span class="num">02.</span><h2 id="skills-h">Skills</h2><span class="rule"></span></div>
+      <div class="sec-head"><h2 id="skills-h">Skills</h2><span class="rule"></span></div>
 
       <div class="skill-group">
         <h3>Language &amp; core</h3>
@@ -415,7 +415,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
   <!-- ============ WORK ============ -->
   <section id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="sec-head"><span class="num">03.</span><h2 id="work-h">Selected work</h2><span class="rule"></span></div>
+      <div class="sec-head"><h2 id="work-h">Selected work</h2><span class="rule"></span></div>
       <div class="projects">
 
         <article class="card">
@@ -475,7 +475,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
   <!-- ============ EXPERIENCE ============ -->
   <section id="experience" aria-labelledby="exp-h">
     <div class="wrap">
-      <div class="sec-head"><span class="num">04.</span><h2 id="exp-h">Experience</h2><span class="rule"></span></div>
+      <div class="sec-head"><h2 id="exp-h">Experience</h2><span class="rule"></span></div>
       <ol class="jobs">
 
         <li class="job">
@@ -530,7 +530,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
   <!-- ============ CONTACT ============ -->
   <section id="contact" class="contact" aria-labelledby="contact-h">
     <div class="wrap">
-      <span class="num">05. What&rsquo;s next</span>
+      <span class="num">What&rsquo;s next</span>
       <h2 id="contact-h">Get in touch</h2>
       <p>I&rsquo;m open to backend and distributed systems roles, and happy to talk through anything above. My inbox is the fastest way to reach me.</p>
       <a class="btn btn-primary" href="mailto:lkoshubham98@gmail.com">lkoshubham98@gmail.com</a>
