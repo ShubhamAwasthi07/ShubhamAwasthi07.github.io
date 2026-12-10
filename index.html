@@ -294,8 +294,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
     <nav class="site-nav" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
-      <a href="#work">Work</a>
       <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="head-cta" href="resume.pdf">Résumé</a>
@@ -418,66 +418,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
     </div>
   </section>
 
-  <!-- ============ WORK ============ -->
-  <section id="work" aria-labelledby="work-h">
-    <div class="wrap">
-      <div class="sec-head"><h2 id="work-h">Selected work</h2><span class="rule"></span></div>
-      <div class="projects">
-
-        <article class="card">
-          <div class="card-top">
-            <h3>Faculty Hiring Portal</h3>
-            <span class="badge">20K&ndash;25K applicants in month one</span>
-          </div>
-          <p>End-to-end hiring platform for teaching staff at Aakash: application tracking, interview scheduling, online assessments and multi-level approval workflows.</p>
-          <p class="built"><b>What I built:</b> the database schema and API structure, from scratch. I modelled the full applicant lifecycle, wired in the Mettl Assessment API for online tests, and built the multi-level approval flow that routes each candidate through the right reviewers.</p>
-          <div class="card-foot">
-            <ul class="stack"><li>Spring Boot</li><li>MongoDB</li><li>Mettl API</li><li>REST</li></ul>
-            <span class="card-note">Internal product &middot; Aakash</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <h3>MockMind &mdash; AI mock interview platform</h3>
-          </div>
-          <p>Backend for AI-run mock interviews over voice and text. OpenAI generates the questions as the session goes, then writes the evaluation report afterwards.</p>
-          <p class="built"><b>What I built:</b> the whole backend. Interview processing runs asynchronously through an AWS SQS queue so a slow model call never blocks the request; Redis holds session state between turns; Auth, Interview and Evaluation are each secured with JWT plus company token-based API access.</p>
-          <div class="card-foot">
-            <ul class="stack"><li>Spring Boot</li><li>OpenAI API</li><li>Redis</li><li>AWS SQS</li><li>MySQL</li></ul>
-            <div class="card-links"><a href="https://github.com/ShubhamAwasthi07" target="_blank" rel="noopener">Code&nbsp;&#8599;</a></div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <h3>Crystal Live Teaching Platform</h3>
-            <span class="badge">Engineering Hero Award</span>
-          </div>
-          <p>Live teaching platform at Aakash with real-time, low-latency classroom streaming.</p>
-          <p class="built"><b>What I built:</b> the backend APIs and the Agora SDK integration behind the live streaming path, plus the real-time classroom services on Node.js and WebSockets. The work won Aakash&rsquo;s Engineering Hero Award.</p>
-          <div class="card-foot">
-            <ul class="stack"><li>Node.js</li><li>WebSockets</li><li>MongoDB</li><li>Agora SDK</li></ul>
-            <span class="card-note">Internal product &middot; Aakash</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <h3>Movie ticket booking backend</h3>
-          </div>
-          <p>A BookMyShow-inspired booking service: seat allocation, user management and admin APIs.</p>
-          <p class="built"><b>What I built:</b> the full service on JPA/Hibernate, with global exception handling and one standardized response format across every endpoint, so clients get the same shape back whether a call succeeds or fails.</p>
-          <div class="card-foot">
-            <ul class="stack"><li>Spring Boot</li><li>Hibernate</li><li>JPA</li><li>MySQL</li></ul>
-            <div class="card-links"><a href="https://github.com/ShubhamAwasthi07" target="_blank" rel="noopener">Code&nbsp;&#8599;</a></div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
   <!-- ============ EXPERIENCE ============ -->
   <section id="experience" aria-labelledby="exp-h">
     <div class="wrap">
@@ -551,6 +491,66 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
       </div>
 
       <p class="resume-line"><a href="resume.pdf">Download full r&eacute;sum&eacute;&nbsp;&#8595;</a></p>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="work-h">Selected work</h2><span class="rule"></span></div>
+      <div class="projects">
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Faculty Hiring Portal</h3>
+            <span class="badge">20K&ndash;25K applicants in month one</span>
+          </div>
+          <p>End-to-end hiring platform for teaching staff at Aakash: application tracking, interview scheduling, online assessments and multi-level approval workflows.</p>
+          <p class="built"><b>What I built:</b> the database schema and API structure, from scratch. I modelled the full applicant lifecycle, wired in the Mettl Assessment API for online tests, and built the multi-level approval flow that routes each candidate through the right reviewers.</p>
+          <div class="card-foot">
+            <ul class="stack"><li>Spring Boot</li><li>MongoDB</li><li>Mettl API</li><li>REST</li></ul>
+            <span class="card-note">Internal product &middot; Aakash</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>MockMind &mdash; AI mock interview platform</h3>
+          </div>
+          <p>Backend for AI-run mock interviews over voice and text. OpenAI generates the questions as the session goes, then writes the evaluation report afterwards.</p>
+          <p class="built"><b>What I built:</b> the whole backend. Interview processing runs asynchronously through an AWS SQS queue so a slow model call never blocks the request; Redis holds session state between turns; Auth, Interview and Evaluation are each secured with JWT plus company token-based API access.</p>
+          <div class="card-foot">
+            <ul class="stack"><li>Spring Boot</li><li>OpenAI API</li><li>Redis</li><li>AWS SQS</li><li>MySQL</li></ul>
+            <div class="card-links"><a href="https://github.com/ShubhamAwasthi07" target="_blank" rel="noopener">Code&nbsp;&#8599;</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Crystal Live Teaching Platform</h3>
+            <span class="badge">Engineering Hero Award</span>
+          </div>
+          <p>Live teaching platform at Aakash with real-time, low-latency classroom streaming.</p>
+          <p class="built"><b>What I built:</b> the backend APIs and the Agora SDK integration behind the live streaming path, plus the real-time classroom services on Node.js and WebSockets. The work won Aakash&rsquo;s Engineering Hero Award.</p>
+          <div class="card-foot">
+            <ul class="stack"><li>Node.js</li><li>WebSockets</li><li>MongoDB</li><li>Agora SDK</li></ul>
+            <span class="card-note">Internal product &middot; Aakash</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Movie ticket booking backend</h3>
+          </div>
+          <p>A BookMyShow-inspired booking service: seat allocation, user management and admin APIs.</p>
+          <p class="built"><b>What I built:</b> the full service on JPA/Hibernate, with global exception handling and one standardized response format across every endpoint, so clients get the same shape back whether a call succeeds or fails.</p>
+          <div class="card-foot">
+            <ul class="stack"><li>Spring Boot</li><li>Hibernate</li><li>JPA</li><li>MySQL</li></ul>
+            <div class="card-links"><a href="https://github.com/ShubhamAwasthi07" target="_blank" rel="noopener">Code&nbsp;&#8599;</a></div>
+          </div>
+        </article>
+
+      </div>
     </div>
   </section>
 
