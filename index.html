@@ -996,21 +996,21 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
           </ul>
         </div>
 
-        <!-- TO RECEIVE MESSAGES IN YOUR INBOX, pick one and fill it in:
+        <!-- TO RECEIVE MESSAGES IN YOUR INBOX, put a URL in data-endpoint below.
 
-     A) Web3Forms  - no signup, fastest
-        1. Go to https://web3forms.com, enter lkoshubham98@gmail.com
-        2. They email you an access key
-        3. data-endpoint="https://api.web3forms.com/submit"
-           data-access-key="PASTE-THE-KEY-HERE"
+     A) Google Apps Script - your own Gmail sends it, no third party.
+        Follow the steps in contact-form.gs, then paste the /exec URL.
+        The script URL is detected automatically; no access key needed.
 
-     B) Formspree   - needs a free account
-        1. Sign up at https://formspree.io, create a form
-        2. data-endpoint="https://formspree.io/f/YOURFORMID"
-           (leave data-access-key empty)
+     B) Web3Forms - no signup, fastest
+        data-endpoint="https://api.web3forms.com/submit"
+        data-access-key="YOUR-KEY"
 
-     Leave both empty and the form falls back to opening the
-     visitor's mail app with a prefilled draft to you. -->
+     C) Formspree - free account
+        data-endpoint="https://formspree.io/f/YOURFORMID"
+
+     Leave it empty and the form opens the visitor's mail app with a
+     prefilled draft to you instead. -->
         <form class="contact-form" id="contactForm" data-endpoint="" data-access-key="" novalidate>
           <div class="field">
             <label for="cf-name">Your name</label>
@@ -1221,6 +1221,29 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
       btn.disabled = true;
       note.textContent = 'Sending\u2026';
       note.className = 'form-note';
+
+      // Apps Script: send a simple form post so no CORS preflight is needed.
+      // Its redirect hides the response, so completing the request is success.
+      if (/script\.google\.com/.test(endpoint)) {
+        var body = new URLSearchParams();
+        body.append('name', name);
+        body.append('email', mail);
+        body.append('message', msg);
+        body.append('company', form.company.value || '');
+        fetch(endpoint, {method:'POST', mode:'no-cors', body:body})
+          .then(function(){
+            form.reset();
+            note.textContent = 'Thanks \u2014 your message is on its way.';
+            note.className = 'form-note ok';
+          })
+          .catch(function(){
+            note.textContent = 'That did not send. Email lkoshubham98@gmail.com instead.';
+            note.className = 'form-note bad';
+          })
+          .then(function(){ btn.disabled = false; });
+        return;
+      }
+
       fetch(endpoint, {
         method: 'POST',
         headers: {'Content-Type':'application/json','Accept':'application/json'},
