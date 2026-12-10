@@ -432,6 +432,7 @@ pre.code code{font:inherit;white-space:pre}
 .card-links{display:flex;gap:16px;font-family:var(--font-mono);font-size:13px;flex:none}
 
 /* ---------- experience ---------- */
+.company + .company{margin-top:18px}
 .company{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px 10px;transition:border-color .2s ease}
 .company:hover{border-color:var(--line-strong)}
 .role-dot{transition:transform .2s ease,box-shadow .2s ease}
@@ -441,7 +442,9 @@ pre.code code{font:inherit;white-space:pre}
 .company-meta{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
 .roles{position:relative;padding-left:28px;list-style:none;margin:0}
 .roles::before{content:"";position:absolute;left:4px;top:36px;bottom:40px;width:1px;background:var(--line)}
+.roles:has(> .role:only-child)::before{display:none}
 .role{position:relative;padding:24px 0}
+.role:only-child{padding-bottom:18px}
 .role+.role{border-top:1px solid var(--line)}
 .role-dot{position:absolute;left:-28px;top:30px;width:9px;height:9px;border-radius:50%;background:var(--surface);border:2px solid var(--line);box-shadow:0 0 0 4px var(--surface)}
 .role.is-current .role-dot{border-color:var(--accent);background:var(--accent)}
@@ -769,6 +772,22 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
             </ul>
           </li>
 
+        </ol>
+      </div>
+
+      <div class="company reveal">
+        <div class="company-head">
+          <h3 class="company-name">Emeis Technologies</h3>
+          <span class="company-meta">Jan 2023 &mdash; Feb 2023</span>
+        </div>
+        <ol class="roles stagger">
+          <li class="role">
+            <span class="role-dot" aria-hidden="true"></span>
+            <div class="role-top">
+              <h4>Software Engineer</h4>
+            </div>
+            <p class="when">Jan 2023 &mdash; Feb 2023</p>
+          </li>
         </ol>
       </div>
 
