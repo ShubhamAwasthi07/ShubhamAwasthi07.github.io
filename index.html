@@ -140,14 +140,53 @@ ul{margin:0;padding:0;list-style:none}
   border:1px solid var(--line);border-radius:8px;padding:5px 9px;flex:none;
 }
 .brand:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
-.site-nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.site-nav{position:relative;margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .site-nav::-webkit-scrollbar{display:none}
 .site-nav a{
+  position:relative;z-index:1;
   font-family:var(--font-mono);font-size:13px;color:var(--muted);
   padding:8px 13px;border-radius:7px;white-space:nowrap;
+  transition:color .25s ease;
 }
-.site-nav a:hover{color:var(--text);background:var(--surface-2);text-decoration:none}
-.site-nav a.is-active{color:var(--text);background:var(--surface-2)}
+.site-nav a:hover{color:var(--text);text-decoration:none}
+.site-nav a.is-active{color:var(--accent)}
+
+/* the indicator slides from one section to the next */
+.nav-pill{
+  position:absolute;z-index:0;top:50%;left:0;height:32px;width:0;
+  margin-top:-16px;border-radius:8px;
+  background:var(--accent-soft);border:1px solid var(--accent-ring);
+  opacity:0;pointer-events:none;
+  transition:transform .42s cubic-bezier(.22,.8,.3,1),
+             width .42s cubic-bezier(.22,.8,.3,1),
+             opacity .25s ease;
+}
+.nav-pill.on{opacity:1}
+
+/* how far down the page you are */
+.scroll-progress{
+  position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-hi));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .12s linear;
+}
+
+/* the section you land on gets a brief sweep */
+@keyframes landed{
+  0%  {background-position:0% 50%}
+  100%{background-position:100% 50%}
+}
+.sec-head.arrived h2{
+  background-image:linear-gradient(90deg,var(--text) 0%,var(--accent) 35%,var(--text) 70%);
+  background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:landed 1s ease-out forwards;
+}
+@media (prefers-reduced-motion:reduce){
+  .sec-head.arrived h2{background:none;-webkit-text-fill-color:currentColor;color:var(--text);animation:none}
+  .nav-pill{transition:none}
+}
 .head-cta{
   flex:none;font-family:var(--font-mono);font-size:13px;
   border:1px solid var(--accent);color:var(--accent);
@@ -528,6 +567,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
   <div class="wrap head-inner">
     <a class="brand" href="#top">SA</a>
     <nav class="site-nav" aria-label="Sections">
+      <span class="nav-pill" aria-hidden="true"></span>
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#work">Projects</a>
@@ -546,6 +586,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
     </button>
     <a class="head-cta" href="resume.pdf">Résumé</a>
   </div>
+  <span class="scroll-progress" id="scrollProgress" aria-hidden="true"></span>
 </header>
 
 <main id="main">
@@ -959,14 +1000,13 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
     document.head.appendChild(gc);
   }
 
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var head = document.getElementById('siteHead');
   var onScroll = function(){
     head.classList.toggle('is-stuck', window.scrollY > 8);
   };
   onScroll();
   window.addEventListener('scroll', onScroll, {passive:true});
-
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- theme toggle ----
   var root = document.documentElement;
@@ -1152,21 +1192,74 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
     });
   }
 
-  // highlight the nav link for the section in view
+  // ---- nav indicator, scroll progress, arrival sweep ----
   var links = Array.prototype.slice.call(document.querySelectorAll('.site-nav a'));
   var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var pill = document.querySelector('.nav-pill');
+  var bar  = document.getElementById('scrollProgress');
+  var current = -1;
+
+  function slideTo(link){
+    if (!pill || !link) return;
+    pill.style.width = link.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + link.offsetLeft + 'px)';
+    pill.classList.add('on');
+  }
+
+  function setActive(i){
+    if (i === current || i < 0) return;
+    current = i;
+    links.forEach(function(l){ l.classList.remove('is-active'); l.removeAttribute('aria-current'); });
+    links[i].classList.add('is-active');
+    links[i].setAttribute('aria-current', 'true');
+    slideTo(links[i]);
+  }
+
+  // progress along the page
+  function progress(){
+    if (!bar) return;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var k = h > 0 ? Math.min(window.scrollY / h, 1) : 0;
+    bar.style.transform = 'scaleX(' + k + ')';
+  }
+  progress();
+  window.addEventListener('scroll', progress, {passive:true});
+  window.addEventListener('resize', function(){
+    progress();
+    if (current > -1) { pill.style.transition = 'none'; slideTo(links[current]); void pill.offsetWidth; pill.style.transition = ''; }
+  });
+
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
         if (!e.isIntersecting) return;
         var i = targets.indexOf(e.target);
-        if (i < 0) return;
-        links.forEach(function(l){ l.classList.remove('is-active'); l.removeAttribute('aria-current'); });
-        links[i].classList.add('is-active');
-        links[i].setAttribute('aria-current', 'true');
+        if (i > -1) setActive(i);
       });
     }, {rootMargin: '-45% 0px -50% 0px'});
     targets.forEach(function(t){ if (t) io.observe(t); });
+  }
+
+  // a nav click sweeps the heading of the section you arrive at
+  links.forEach(function(a, i){
+    a.addEventListener('click', function(){
+      var sec = targets[i];
+      if (!sec) return;
+      setActive(i);
+      var headEl = sec.querySelector('.sec-head');
+      if (!headEl || calm) return;
+      headEl.classList.remove('arrived');
+      void headEl.offsetWidth;
+      headEl.classList.add('arrived');
+      setTimeout(function(){ headEl.classList.remove('arrived'); }, 1100);
+    });
+  });
+
+  // widths are only right once the webfonts have landed
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function(){
+      if (current > -1) { pill.style.transition = 'none'; slideTo(links[current]); void pill.offsetWidth; pill.style.transition = ''; }
+    });
   }
 })();
 </script>
