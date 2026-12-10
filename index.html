@@ -643,7 +643,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
   <span class="c-an">@KafkaListener</span>(topics = <span class="c-s">"payment.status"</span>,
                  groupId = <span class="c-s">"notifications"</span>)
   <span class="c-k">void</span> <span class="c-f">onStatusChange</span>(<span class="c-t">PaymentEvent</span> e) {
-    <span class="c-cm">// decoupled: billing never waits on us</span>
+    <span class="c-cm">// ERP payments: billing never waits on us</span>
     notifier.<span class="c-f">push</span>(e.<span class="c-f">userId</span>(), <span class="c-k">switch</span> (e.<span class="c-f">status</span>()) {
       <span class="c-k">case</span> PAID   -&gt; <span class="c-t">Template</span>.RECEIPT;
       <span class="c-k">case</span> FAILED -&gt; <span class="c-t">Template</span>.RETRY;
@@ -685,7 +685,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
       <div class="about-grid reveal">
         <div class="about-copy">
           <p>I&rsquo;m a backend engineer in Noida, currently an <strong>SDE II at Aakash Educational Services</strong>. I work in Java and Spring Boot, designing the REST APIs and microservices that carry <strong>60K+ requests a day</strong> across the platform.</p>
-          <p>Most of my work sits where correctness meets load. OAuth2 and JWT on every endpoint with role-based access control. Redis caching that took <strong>~40% off database load</strong>. Kafka for event-driven notifications so services stop depending on each other. Scheduled jobs that removed <strong>30% of the manual work</strong> in our payment workflows.</p>
+          <p>Most of my work sits where correctness meets load. OAuth2 and JWT on every endpoint with role-based access control. Redis caching that took <strong>~40% off database load</strong>. Kafka for event-driven notifications so services stop depending on each other. Scheduled jobs inside the <strong>ERP&rsquo;s payment workflows</strong> that removed <strong>30% of the manual work</strong> they used to need.</p>
           <p>The piece I&rsquo;m proudest of is the <strong>Faculty Hiring Portal</strong> &mdash; I designed its database schema and API structure from scratch, and 20,000&ndash;25,000 teacher applicants came through it in its first month live.</p>
           <p>Outside feature work I keep at the fundamentals: <strong>600+ DSA problems</strong> solved across LeetCode and GeeksforGeeks, and a standing interest in system design &mdash; HLD, LLD, and what actually keeps a service up when traffic is not polite.</p>
         </div>
@@ -728,8 +728,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
             <div class="more" id="more-sde2"><div class="more-inner">
               <ul class="bullets">
                 <li>Implemented Redis caching, cutting database load by <b>~40%</b> and improving p95 response time on high-traffic endpoints.</li>
-                <li>Automated payment workflows with Spring Scheduler cron jobs, removing <b>30%</b> of manual intervention and improving transactional reliability.</li>
-                <li>Integrated Kafka event-driven notifications for payment-status updates, decoupling services and improving system resilience.</li>
+                <li>Automated the payment workflows in Aakash&rsquo;s <b>ERP</b> with Spring Scheduler cron jobs, removing <b>30%</b> of manual intervention and improving transactional reliability.</li>
+                <li>Integrated Kafka event-driven notifications for <b>ERP</b> payment-status updates, decoupling services and improving system resilience.</li>
                 <li>Contributed to the backend revamp of <b>Aakash.ac.in, Aakash Digital and DLP Aakash</b>, improving system performance by <b>~30%</b> and scalability.</li>
                 <li>Built attendance tracking for the Crystal platform and streamed the data to <b>AWS</b> for analytics and business reporting, and delivered class PDFs and session recordings on the student portal.</li>
               </ul>
@@ -790,6 +790,19 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
           <p class="built"><b>What I built:</b> the database schema and API structure, from scratch. I modelled the full applicant lifecycle, wired in the Mettl Assessment API for online tests, and built the multi-level approval flow that routes each candidate through the right reviewers.</p>
           <div class="card-foot">
             <ul class="stack"><li>Spring Boot</li><li>MongoDB</li><li>Mettl API</li><li>REST</li></ul>
+            <span class="card-note">Internal product &middot; Aakash</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Aakash ERP &mdash; payment automation</h3>
+            <span class="badge">30% less manual work</span>
+          </div>
+          <p>The payment side of Aakash&rsquo;s ERP: scheduling, status tracking, and the notifications that hang off it.</p>
+          <p class="built"><b>What I built:</b> automated the payment workflows with Spring Scheduler cron jobs, taking <b>30%</b> of the manual intervention out of the process and improving transactional reliability. Status changes publish to Kafka, so notifications and downstream services react on their own rather than the billing path waiting on them.</p>
+          <div class="card-foot">
+            <ul class="stack"><li>Spring Boot</li><li>Spring Scheduler</li><li>Kafka</li><li>REST APIs</li></ul>
             <span class="card-note">Internal product &middot; Aakash</span>
           </div>
         </article>
