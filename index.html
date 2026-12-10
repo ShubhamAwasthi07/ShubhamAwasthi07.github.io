@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Shubham Awasthi</title>
 <meta name="description" content="Shubham Awasthi — backend engineer in Noida. Java, Spring Boot, microservices and distributed systems serving 60K+ requests a day." />
+<meta name="theme-color" content="#0F1218" />
 <link rel="canonical" href="https://shubhamawasthi07.github.io/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1218'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='bold' fill='%23E09B52' text-anchor='middle'%3ESA%3C/text%3E%3C/svg%3E" />
 
@@ -505,6 +506,17 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
           </div>
         </li>
 
+
+        <li class="job">
+          <p class="when">Mar 2023 &mdash; Sep 2023</p>
+          <div>
+            <h3>Software Engineer Intern <span class="at">&middot; Aakash Educational Services</span></h3>
+            <ul class="bullets">
+              <li>Interned on the backend team and converted to a full-time SDE I role at the end of it, in September 2023.</li>
+            </ul>
+          </div>
+        </li>
+
       </ol>
 
       <div class="extras">
@@ -555,6 +567,26 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
   </div>
 </footer>
 
+<!-- ============================================================
+     VISITOR ANALYTICS  (not active yet)
+
+     GitHub Pages gives you no visitor stats of its own, so you need
+     one script. Recommended: GoatCounter — free for personal sites,
+     no cookies, no consent banner needed, ~3.5 KB.
+
+       1. Sign up at https://www.goatcounter.com  (pick a code, e.g.
+          "shubhamawasthi" — that becomes your dashboard subdomain)
+       2. Replace MYCODE below with it
+       3. Delete this comment's opening and closing markers to switch it on
+       4. Watch your traffic at https://MYCODE.goatcounter.com
+
+     Leave it commented out and nothing is loaded or tracked.
+     ============================================================ -->
+<!--
+<script data-goatcounter="https://MYCODE.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+-->
+
 <script>
 (function(){
   var head = document.getElementById('siteHead');
@@ -573,8 +605,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
         if (!e.isIntersecting) return;
         var i = targets.indexOf(e.target);
         if (i < 0) return;
-        links.forEach(function(l){ l.classList.remove('is-active'); });
+        links.forEach(function(l){ l.classList.remove('is-active'); l.removeAttribute('aria-current'); });
         links[i].classList.add('is-active');
+        links[i].setAttribute('aria-current', 'true');
       });
     }, {rootMargin: '-45% 0px -50% 0px'});
     targets.forEach(function(t){ if (t) io.observe(t); });
