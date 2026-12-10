@@ -34,6 +34,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<script>
+/* Set the theme before first paint so there is no flash of the wrong one. */
+(function(){
+  try{
+    var saved = localStorage.getItem('theme');
+    var t = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){ document.documentElement.setAttribute('data-theme','dark'); }
+})();
+</script>
 <style>
 /* Layout idea: one centred column, sections separated by a mono-numbered rule; copper accent used only on links, numbers and the one primary action. */
 :root{
@@ -42,15 +52,40 @@
   --surface:#161A23;
   --surface-2:#1C212C;
   --line:#272D3A;
+  --line-strong:#3A4253;
   --text:#E7EAF0;
   --muted:#939CB0;
   --accent:#E09B52;
+  --accent-hi:#EEAD6C;
   --accent-soft:rgba(224,155,82,.12);
+  --accent-ring:rgba(224,155,82,.30);
+  --on-accent:#0F1218;
+  --head-bg:rgba(15,18,24,.82);
+  --glow:rgba(224,155,82,.10);
   --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --font-body:"Public Sans","Segoe UI",system-ui,-apple-system,sans-serif;
   --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --max:1080px;
   --radius:12px;
+}
+/* Light is its own palette: warm paper, ink text, a deeper copper that
+   holds contrast on a pale ground rather than the dark theme inverted. */
+:root[data-theme="light"]{
+  color-scheme: light;
+  --bg:#FAF7F2;
+  --surface:#FFFFFF;
+  --surface-2:#F2ECE3;
+  --line:#E3DACD;
+  --line-strong:#C9BCA8;
+  --text:#191512;
+  --muted:#6A6155;
+  --accent:#A75C14;
+  --accent-hi:#8C4B0C;
+  --accent-soft:rgba(167,92,20,.09);
+  --accent-ring:rgba(167,92,20,.28);
+  --on-accent:#FFFFFF;
+  --head-bg:rgba(250,247,242,.85);
+  --glow:rgba(167,92,20,.09);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -72,7 +107,7 @@ body::before{
   position:fixed;
   inset:0 0 auto 0;
   height:420px;
-  background:radial-gradient(900px 380px at 18% -8%,rgba(224,155,82,.10),transparent 70%);
+  background:radial-gradient(900px 380px at 18% -8%,var(--glow),transparent 70%);
   pointer-events:none;
   z-index:0;
 }
@@ -83,7 +118,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:700;text-wrap:balance;margi
 p{margin:0}
 ul{margin:0;padding:0;list-style:none}
 
-.skip-link{position:absolute;left:-9999px;top:0;background:var(--accent);color:#0F1218;padding:10px 16px;z-index:100;font-weight:600}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--on-accent);padding:10px 16px;z-index:100;font-weight:600}
 .skip-link:focus{left:16px;top:16px}
 
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
@@ -91,7 +126,7 @@ ul{margin:0;padding:0;list-style:none}
 /* ---------- header ---------- */
 .site-head{
   position:sticky;top:0;z-index:50;
-  background:rgba(15,18,24,.82);
+  background:var(--head-bg);
   backdrop-filter:blur(12px);
   border-bottom:1px solid transparent;
   transition:border-color .2s ease;
@@ -118,6 +153,38 @@ ul{margin:0;padding:0;list-style:none}
 }
 .head-cta:hover{background:var(--accent-soft);text-decoration:none}
 
+/* ---------- theme toggle ---------- */
+.theme-toggle{
+  flex:none;display:grid;place-items:center;width:36px;height:36px;
+  background:transparent;border:1px solid var(--line);border-radius:8px;
+  color:var(--muted);cursor:pointer;padding:0;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;
+}
+.theme-toggle:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.theme-toggle svg{display:block;transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .2s ease}
+.theme-toggle .icon-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+:root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+.theme-toggle:hover svg{transform:rotate(25deg)}
+
+/* theme crossfade, only once the toggle has been used */
+.theming,.theming *{transition:background-color .3s ease,border-color .3s ease,color .3s ease!important}
+
+/* ---------- motion ---------- */
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .hero .eyebrow{animation:riseIn .5s ease-out both}
+  .hero h1{animation:riseIn .5s ease-out .06s both}
+  .hero .role{animation:riseIn .5s ease-out .12s both}
+  .hero .blurb{animation:riseIn .5s ease-out .18s both}
+  .hero-actions{animation:riseIn .5s ease-out .24s both}
+  .hero .stats{animation:riseIn .5s ease-out .30s both}
+  .hero .socials{animation:riseIn .5s ease-out .36s both}
+}
+/* reveal on scroll: the class is added by JS, so with JS off nothing hides */
+.js-reveal .reveal{opacity:0;transform:translateY(20px)}
+.js-reveal .reveal.is-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.22,.8,.3,1)}
+
 /* ---------- sections ---------- */
 main{position:relative;z-index:1}
 section{padding:88px 0;scroll-margin-top:72px}
@@ -143,11 +210,13 @@ section{padding:88px 0;scroll-margin-top:72px}
   transition:background .18s ease,border-color .18s ease,color .18s ease;
 }
 .btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
-.btn-primary{background:var(--accent);border-color:var(--accent);color:#0F1218;font-weight:500}
-.btn-primary:hover{background:#eead6c;border-color:#eead6c;color:#0F1218}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:500}
+.btn-primary:hover{background:var(--accent-hi);border-color:var(--accent-hi);color:var(--on-accent)}
 .stats{display:flex;flex-wrap:wrap;gap:0;margin-top:40px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
 .stat{flex:1 1 150px;padding:18px 22px;border-right:1px solid var(--line)}
 .stat:last-child{border-right:0}
+.stat{transition:background .2s ease}
+.stat:hover{background:var(--surface-2)}
 .stat b{display:block;font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--accent);letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.1}
 .stat span{display:block;font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:.05em;line-height:1.4}
 .socials{display:flex;gap:18px;margin-top:30px;font-family:var(--font-mono);font-size:13px}
@@ -174,7 +243,9 @@ section{padding:88px 0;scroll-margin-top:72px}
   font-family:var(--font-mono);font-size:13px;color:var(--text);
   background:var(--surface);border:1px solid var(--line);
   padding:7px 13px;border-radius:7px;
+  transition:border-color .18s ease,color .18s ease,transform .18s ease;
 }
+.chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
 
 /* ---------- projects ---------- */
 .projects{display:grid;gap:18px}
@@ -183,14 +254,14 @@ section{padding:88px 0;scroll-margin-top:72px}
   padding:26px;display:flex;flex-direction:column;gap:14px;
   transition:border-color .2s ease,transform .2s ease;
 }
-.card:hover{border-color:#3A4253;transform:translateY(-2px)}
+.card:hover{border-color:var(--line-strong);transform:translateY(-3px)}
 .card-top{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
 .card h3{font-size:21px;flex:1;min-width:200px}
 .card h3 a{color:var(--text)}
 .card h3 a:hover{color:var(--accent);text-decoration:none}
 .badge{
   font-family:var(--font-mono);font-size:12px;color:var(--accent);
-  background:var(--accent-soft);border:1px solid rgba(224,155,82,.3);
+  background:var(--accent-soft);border:1px solid var(--accent-ring);
   padding:4px 10px;border-radius:999px;flex:none;
 }
 .card p{color:var(--muted);max-width:68ch}
@@ -203,7 +274,10 @@ section{padding:88px 0;scroll-margin-top:72px}
 .card-links{display:flex;gap:16px;font-family:var(--font-mono);font-size:13px;flex:none}
 
 /* ---------- experience ---------- */
-.company{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px 10px}
+.company{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px 10px;transition:border-color .2s ease}
+.company:hover{border-color:var(--line-strong)}
+.role-dot{transition:transform .2s ease,box-shadow .2s ease}
+.role:hover .role-dot{transform:scale(1.35)}
 .company-head{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .company-name{font-size:21px}
 .company-meta{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
@@ -217,7 +291,7 @@ section{padding:88px 0;scroll-margin-top:72px}
 .role h4{font-family:var(--font-display);font-size:18px;font-weight:700;margin:0;line-height:1.25}
 .promo{
   font-family:var(--font-mono);font-size:11px;color:var(--accent);
-  background:var(--accent-soft);border:1px solid rgba(224,155,82,.3);
+  background:var(--accent-soft);border:1px solid var(--accent-ring);
   padding:3px 10px;border-radius:999px;letter-spacing:.04em;white-space:nowrap;
 }
 .role .when{font-family:var(--font-mono);font-size:13px;color:var(--muted);margin-bottom:10px}
@@ -240,7 +314,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
 
 /* ---------- education & recognition ---------- */
 .extras{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
-.extra{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.extra{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:border-color .2s ease}
+.extra:hover{border-color:var(--line-strong)}
 .extra h3{font-family:var(--font-mono);font-size:13px;font-weight:500;color:var(--accent);margin-bottom:16px;text-transform:uppercase;letter-spacing:.06em}
 .extra .deg{font-size:17px;font-weight:600;font-family:var(--font-display)}
 .extra .sub{color:var(--muted);font-size:15px;margin-top:6px}
@@ -260,8 +335,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
 }
 .profile-link:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
 .stat a{color:inherit}
-.stat a:hover{text-decoration:none;color:#eead6c}
-.awards a{border-bottom:1px solid rgba(224,155,82,.35)}
+.stat a:hover{text-decoration:none;color:var(--accent-hi)}
+.awards a{border-bottom:1px solid var(--accent-ring)}
 .awards a:hover{text-decoration:none;border-bottom-color:var(--accent)}
 
 /* ---------- responsive ---------- */
@@ -294,8 +369,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
     <nav class="site-nav" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
+      <a href="#work">Projects</a>
       <a href="#skills">Skills</a>
-      <a href="#work">Work</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="head-cta" href="resume.pdf">Résumé</a>
@@ -313,7 +388,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
       <p class="role">I build backend systems that take the load.</p>
       <p class="blurb">Software Development Engineer II at Aakash Educational Services in Noida. Three years in Java and Spring&nbsp;Boot &mdash; microservices, secure REST APIs, Kafka and Redis, serving 60K+ requests a day.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#work">View my work</a>
+        <a class="btn btn-primary" href="#work">View my projects</a>
         <a class="btn" href="resume.pdf">Download r&eacute;sum&eacute;&nbsp;&#8595;</a>
         <a class="btn" href="#contact">Get in touch</a>
       </div>
@@ -334,8 +409,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
   <!-- ============ ABOUT ============ -->
   <section id="about" aria-labelledby="about-h">
     <div class="wrap">
-      <div class="sec-head"><h2 id="about-h">About</h2><span class="rule"></span></div>
-      <div class="about-grid">
+      <div class="sec-head reveal"><h2 id="about-h">About</h2><span class="rule"></span></div>
+      <div class="about-grid reveal">
         <div class="about-copy">
           <p>I&rsquo;m a backend engineer in Noida, currently an <strong>SDE II at Aakash Educational Services</strong>. I work in Java and Spring Boot, designing the REST APIs and microservices that carry <strong>60K+ requests a day</strong> across the platform.</p>
           <p>Most of my work sits where correctness meets load. OAuth2 and JWT on every endpoint with role-based access control. Redis caching that took <strong>~40% off database load</strong>. Kafka for event-driven notifications so services stop depending on each other. Scheduled jobs that removed <strong>30% of the manual work</strong> in our payment workflows.</p>
@@ -359,8 +434,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
   <!-- ============ EXPERIENCE ============ -->
   <section id="experience" aria-labelledby="exp-h">
     <div class="wrap">
-      <div class="sec-head"><h2 id="exp-h">Experience</h2><span class="rule"></span></div>
-      <div class="company">
+      <div class="sec-head reveal"><h2 id="exp-h">Experience</h2><span class="rule"></span></div>
+      <div class="company reveal">
         <div class="company-head">
           <h3 class="company-name">Aakash Educational Services Limited</h3>
           <span class="company-meta">Mar 2023 &mdash; Present &middot; Noida, Uttar Pradesh</span>
@@ -412,7 +487,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
         </ol>
       </div>
 
-      <div class="extras">
+      <div class="extras reveal">
         <div class="extra">
           <h3>Education</h3>
           <p class="deg">B.Tech, Computer Science &amp; Engineering</p>
@@ -432,75 +507,13 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
     </div>
   </section>
 
-  <!-- ============ SKILLS ============ -->
-  <section id="skills" aria-labelledby="skills-h">
-    <div class="wrap">
-      <div class="sec-head"><h2 id="skills-h">Skills</h2><span class="rule"></span></div>
-
-      <div class="skill-group">
-        <h3>Language &amp; core</h3>
-        <ul class="chips">
-          <li class="chip">Java</li><li class="chip">OOP</li><li class="chip">Collections</li>
-          <li class="chip">Multithreading</li><li class="chip">SQL</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h3>Backend</h3>
-        <ul class="chips">
-          <li class="chip">Spring Boot</li><li class="chip">Microservices</li><li class="chip">REST APIs</li>
-          <li class="chip">Spring Security</li><li class="chip">JWT</li><li class="chip">OAuth2</li>
-          <li class="chip">Hibernate</li><li class="chip">JPA</li><li class="chip">Node.js</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h3>Distributed systems</h3>
-        <ul class="chips">
-          <li class="chip">Apache Kafka</li><li class="chip">Redis</li><li class="chip">AWS SQS</li>
-          <li class="chip">Event-driven architecture</li><li class="chip">Rate limiting</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h3>System design</h3>
-        <ul class="chips">
-          <li class="chip">HLD</li><li class="chip">LLD</li><li class="chip">Design patterns</li>
-          <li class="chip">API Gateway</li><li class="chip">Fault tolerance</li><li class="chip">Scalable system design</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h3>AI &amp; integrations</h3>
-        <ul class="chips">
-          <li class="chip">OpenAI API</li><li class="chip">Mettl Assessment API</li><li class="chip">Async AI processing</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h3>Databases</h3>
-        <ul class="chips">
-          <li class="chip">MySQL</li><li class="chip">PostgreSQL</li><li class="chip">MongoDB</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h3>DevOps &amp; cloud</h3>
-        <ul class="chips">
-          <li class="chip">Docker</li><li class="chip">Jenkins</li><li class="chip">CI/CD</li>
-          <li class="chip">AWS EC2</li><li class="chip">AWS S3</li><li class="chip">Git</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h3>Testing &amp; monitoring</h3>
-        <ul class="chips">
-          <li class="chip">JUnit</li><li class="chip">Mockito</li><li class="chip">Integration testing</li><li class="chip">SLF4J</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ WORK ============ -->
+  <!-- ============ PROJECTS ============ -->
   <section id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="sec-head"><h2 id="work-h">Selected work</h2><span class="rule"></span></div>
+      <div class="sec-head reveal"><h2 id="work-h">Projects</h2><span class="rule"></span></div>
       <div class="projects">
 
-        <article class="card">
+        <article class="card reveal">
           <div class="card-top">
             <h3>Faculty Hiring Portal</h3>
             <span class="badge">20K&ndash;25K applicants in month one</span>
@@ -513,7 +526,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
           </div>
         </article>
 
-        <article class="card">
+        <article class="card reveal">
           <div class="card-top">
             <h3>MockMind &mdash; AI mock interview platform</h3>
           </div>
@@ -525,7 +538,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
           </div>
         </article>
 
-        <article class="card">
+        <article class="card reveal">
           <div class="card-top">
             <h3>Crystal Live Teaching Platform</h3>
             <span class="badge">Engineering Hero Award</span>
@@ -538,7 +551,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
           </div>
         </article>
 
-        <article class="card">
+        <article class="card reveal">
           <div class="card-top">
             <h3>Movie ticket booking backend</h3>
           </div>
@@ -550,6 +563,68 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
           </div>
         </article>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2 id="skills-h">Skills</h2><span class="rule"></span></div>
+
+      <div class="skill-group reveal">
+        <h3>Language &amp; core</h3>
+        <ul class="chips">
+          <li class="chip">Java</li><li class="chip">OOP</li><li class="chip">Collections</li>
+          <li class="chip">Multithreading</li><li class="chip">SQL</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Backend</h3>
+        <ul class="chips">
+          <li class="chip">Spring Boot</li><li class="chip">Microservices</li><li class="chip">REST APIs</li>
+          <li class="chip">Spring Security</li><li class="chip">JWT</li><li class="chip">OAuth2</li>
+          <li class="chip">Hibernate</li><li class="chip">JPA</li><li class="chip">Node.js</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Distributed systems</h3>
+        <ul class="chips">
+          <li class="chip">Apache Kafka</li><li class="chip">Redis</li><li class="chip">AWS SQS</li>
+          <li class="chip">Event-driven architecture</li><li class="chip">Rate limiting</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3>System design</h3>
+        <ul class="chips">
+          <li class="chip">HLD</li><li class="chip">LLD</li><li class="chip">Design patterns</li>
+          <li class="chip">API Gateway</li><li class="chip">Fault tolerance</li><li class="chip">Scalable system design</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3>AI &amp; integrations</h3>
+        <ul class="chips">
+          <li class="chip">OpenAI API</li><li class="chip">Mettl Assessment API</li><li class="chip">Async AI processing</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Databases</h3>
+        <ul class="chips">
+          <li class="chip">MySQL</li><li class="chip">PostgreSQL</li><li class="chip">MongoDB</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3>DevOps &amp; cloud</h3>
+        <ul class="chips">
+          <li class="chip">Docker</li><li class="chip">Jenkins</li><li class="chip">CI/CD</li>
+          <li class="chip">AWS EC2</li><li class="chip">AWS S3</li><li class="chip">Git</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Testing &amp; monitoring</h3>
+        <ul class="chips">
+          <li class="chip">JUnit</li><li class="chip">Mockito</li><li class="chip">Integration testing</li><li class="chip">SLF4J</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -610,6 +685,82 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mo
   };
   onScroll();
   window.addEventListener('scroll', onScroll, {passive:true});
+
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- theme toggle ----
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function paint(t){
+    root.setAttribute('data-theme', t);
+    if (meta) meta.setAttribute('content', t === 'light' ? '#FAF7F2' : '#0F1218');
+    if (btn) btn.setAttribute('aria-label', 'Switch to ' + (t === 'light' ? 'dark' : 'light') + ' theme');
+  }
+  paint(root.getAttribute('data-theme') || 'dark');
+  if (btn) {
+    btn.addEventListener('click', function(){
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.classList.add('theming');
+      paint(next);
+      try { localStorage.setItem('theme', next); } catch(e) {}
+      setTimeout(function(){ root.classList.remove('theming'); }, 320);
+    });
+  }
+
+  // ---- reveal on scroll ----
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (!calm && 'IntersectionObserver' in window && reveals.length) {
+    root.classList.add('js-reveal');
+    var showAll = function(){
+      root.classList.remove('js-reveal');
+      reveals.forEach(function(el){ el.classList.add('is-in'); });
+    };
+    // safety net: never leave content hidden if the observer misbehaves
+    var guard = setTimeout(showAll, 2500);
+    var ro = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in');
+        obs.unobserve(e.target);
+      });
+      if (!document.querySelector('.reveal:not(.is-in)')) clearTimeout(guard);
+    }, {rootMargin: '0px 0px -8% 0px', threshold: 0.05});
+    reveals.forEach(function(el){ ro.observe(el); });
+  }
+
+  // ---- count up the hero stats ----
+  var stats = Array.prototype.slice.call(document.querySelectorAll('.stat b'));
+  if (!calm && stats.length) {
+    stats.forEach(function(el){
+      var full = el.textContent;
+      var m = full.match(/^(\D*)(\d+)(.*)$/);
+      if (!m) return;
+      var pre = m[1], target = parseInt(m[2], 10), post = m[3];
+      var link = el.querySelector('a');
+      var started = false;
+      var run = function(){
+        if (started) return; started = true;
+        var t0 = null, dur = 650;
+        var step = function(ts){
+          if (!t0) t0 = ts;
+          var k = Math.min((ts - t0) / dur, 1);
+          var eased = 1 - Math.pow(1 - k, 3);
+          var val = Math.round(target * eased);
+          var txt = pre + val + post;
+          if (link) link.textContent = txt; else el.textContent = txt;
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      if ('IntersectionObserver' in window) {
+        var so = new IntersectionObserver(function(es){
+          es.forEach(function(e){ if (e.isIntersecting) { run(); so.disconnect(); } });
+        }, {threshold: 0.4});
+        so.observe(el);
+      } else { run(); }
+    });
+  }
 
   // highlight the nav link for the section in view
   var links = Array.prototype.slice.call(document.querySelectorAll('.site-nav a'));
