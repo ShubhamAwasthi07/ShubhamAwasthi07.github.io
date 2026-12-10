@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shubham Awasthi</title>
+<meta name="description" content="Shubham Awasthi — backend engineer in Noida. Java, Spring Boot, microservices and distributed systems." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* Layout idea: one centred column, sections separated by a mono-numbered rule; copper accent used only on links, numbers and the one primary action. */
+:root{
+  color-scheme: dark;
+  --bg:#0F1218;
+  --surface:#161A23;
+  --surface-2:#1C212C;
+  --line:#272D3A;
+  --text:#E7EAF0;
+  --muted:#939CB0;
+  --accent:#E09B52;
+  --accent-soft:rgba(224,155,82,.12);
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"Public Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --max:1080px;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0 0 auto 0;
+  height:420px;
+  background:radial-gradient(900px 380px at 18% -8%,rgba(224,155,82,.10),transparent 70%);
+  pointer-events:none;
+  z-index:0;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--accent);color:#0F1218;padding:10px 16px;z-index:100;font-weight:600}
+.skip-link:focus{left:16px;top:16px}
+
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* ---------- header ---------- */
+.site-head{
+  position:sticky;top:0;z-index:50;
+  background:rgba(15,18,24,.82);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;
+  transition:border-color .2s ease;
+}
+.site-head.is-stuck{border-bottom-color:var(--line)}
+.head-inner{display:flex;align-items:center;gap:20px;height:64px}
+.brand{
+  font-family:var(--font-mono);font-size:15px;color:var(--text);
+  border:1px solid var(--line);border-radius:8px;padding:5px 9px;flex:none;
+}
+.brand:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.site-nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.site-nav::-webkit-scrollbar{display:none}
+.site-nav a{
+  font-family:var(--font-mono);font-size:13px;color:var(--muted);
+  padding:8px 10px;border-radius:7px;white-space:nowrap;
+}
+.site-nav a:hover{color:var(--text);background:var(--surface-2);text-decoration:none}
+.site-nav .n{color:var(--accent);margin-right:5px}
+.head-cta{
+  flex:none;font-family:var(--font-mono);font-size:13px;
+  border:1px solid var(--accent);color:var(--accent);
+  padding:8px 14px;border-radius:7px;
+}
+.head-cta:hover{background:var(--accent-soft);text-decoration:none}
+
+/* ---------- sections ---------- */
+main{position:relative;z-index:1}
+section{padding:88px 0;scroll-margin-top:72px}
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(26px,4vw,34px)}
+.sec-head .num{font-family:var(--font-mono);font-size:15px;color:var(--accent);flex:none}
+.sec-head .rule{height:1px;background:var(--line);flex:1}
+
+/* ---------- hero ---------- */
+.hero{padding:76px 0 70px}
+.eyebrow{font-family:var(--font-mono);font-size:14px;color:var(--accent);margin-bottom:18px}
+.hero h1{font-size:clamp(42px,8vw,76px);letter-spacing:-.02em}
+.hero .role{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(24px,4.6vw,42px);color:var(--muted);
+  letter-spacing:-.01em;margin-top:6px;line-height:1.2;
+}
+.hero .blurb{max-width:60ch;color:var(--muted);margin-top:24px;font-size:18px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{
+  font-family:var(--font-mono);font-size:14px;padding:12px 20px;
+  border-radius:8px;border:1px solid var(--line);color:var(--text);
+  transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#0F1218;font-weight:500}
+.btn-primary:hover{background:#eead6c;border-color:#eead6c;color:#0F1218}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin-top:40px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.stat{flex:1 1 150px;padding:18px 22px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--accent);letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{display:block;font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:.05em;line-height:1.4}
+.socials{display:flex;gap:18px;margin-top:30px;font-family:var(--font-mono);font-size:13px}
+.socials a{color:var(--muted)}
+.socials a:hover{color:var(--accent)}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:start}
+.about-copy p+p{margin-top:16px}
+.about-copy{color:var(--muted);max-width:65ch}
+.about-copy strong{color:var(--text);font-weight:600}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.facts h3{font-size:13px;font-family:var(--font-mono);font-weight:500;color:var(--accent);margin-bottom:14px}
+.facts dl{margin:0}
+.facts dt{font-size:12px;font-family:var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;line-height:1.4}
+.facts dt+dd{margin:3px 0 0;font-size:15px;line-height:1.4}
+.facts dd+dt{margin-top:16px}
+
+/* ---------- skills ---------- */
+.skill-group+.skill-group{margin-top:24px}
+.skill-group h3{font-family:var(--font-mono);font-size:13px;font-weight:500;color:var(--muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:.07em}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{
+  font-family:var(--font-mono);font-size:13px;color:var(--text);
+  background:var(--surface);border:1px solid var(--line);
+  padding:7px 13px;border-radius:7px;
+}
+
+/* ---------- projects ---------- */
+.projects{display:grid;gap:18px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px;display:flex;flex-direction:column;gap:14px;
+  transition:border-color .2s ease,transform .2s ease;
+}
+.card:hover{border-color:#3A4253;transform:translateY(-2px)}
+.card-top{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.card h3{font-size:21px;flex:1;min-width:200px}
+.card h3 a{color:var(--text)}
+.card h3 a:hover{color:var(--accent);text-decoration:none}
+.badge{
+  font-family:var(--font-mono);font-size:12px;color:var(--accent);
+  background:var(--accent-soft);border:1px solid rgba(224,155,82,.3);
+  padding:4px 10px;border-radius:999px;flex:none;
+}
+.card p{color:var(--muted);max-width:68ch}
+.card .built{color:var(--muted);font-size:15px}
+.card .built b{color:var(--text);font-weight:600}
+.card-foot{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-top:2px}
+.stack{display:flex;flex-wrap:wrap;gap:7px}
+.stack li{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.stack li:not(:last-child)::after{content:"·";margin-left:7px;color:var(--line)}
+.card-links{display:flex;gap:16px;font-family:var(--font-mono);font-size:13px;flex:none}
+
+/* ---------- experience ---------- */
+.jobs{counter-reset:job;display:grid;gap:0}
+.job{
+  counter-increment:job;
+  display:grid;grid-template-columns:52px 160px 1fr;gap:20px;
+  padding:26px 0;border-top:1px solid var(--line);
+}
+.jobs .job:last-child{border-bottom:1px solid var(--line)}
+.job::before{
+  content:counter(job,decimal-leading-zero);
+  font-family:var(--font-mono);font-size:13px;color:var(--accent);padding-top:3px;
+}
+.job .when{font-family:var(--font-mono);font-size:13px;color:var(--muted);padding-top:3px}
+.job h3{font-size:18px}
+.job h3 .at{color:var(--accent);font-weight:500}
+.job .bullets{margin-top:12px;display:grid;gap:8px;color:var(--muted);font-size:16px;max-width:66ch}
+.job .bullets li{position:relative;padding-left:20px}
+.job .bullets li::before{content:"▸";position:absolute;left:0;color:var(--accent);font-size:13px;top:2px}
+.job .stack{margin-top:14px}
+.resume-line{margin-top:26px;font-family:var(--font-mono);font-size:14px}
+
+/* ---------- contact ---------- */
+.contact{text-align:center;padding-bottom:110px}
+.contact h2{font-size:clamp(30px,6vw,46px);margin-bottom:18px}
+.contact p{color:var(--muted);max-width:52ch;margin:0 auto 32px;font-size:18px}
+.contact .num{font-family:var(--font-mono);font-size:14px;color:var(--accent);display:block;margin-bottom:14px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+.foot-inner{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+
+/* ---------- education & recognition ---------- */
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.extra{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.extra h3{font-family:var(--font-mono);font-size:13px;font-weight:500;color:var(--accent);margin-bottom:16px;text-transform:uppercase;letter-spacing:.06em}
+.extra .deg{font-size:17px;font-weight:600;font-family:var(--font-display)}
+.extra .sub{color:var(--muted);font-size:15px;margin-top:6px}
+.extra .meta{font-family:var(--font-mono);font-size:13px;color:var(--muted);margin-top:10px}
+.awards li{position:relative;padding-left:20px;color:var(--muted);font-size:15px}
+.awards li+li{margin-top:14px}
+.awards li::before{content:"\25B8";position:absolute;left:0;color:var(--accent);font-size:13px;top:2px}
+.awards b{color:var(--text);font-weight:600}
+.card-note{font-family:var(--font-mono);font-size:12px;color:var(--muted);flex:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .about-grid{grid-template-columns:1fr;gap:28px}
+  .extras{grid-template-columns:1fr}
+  .job{grid-template-columns:38px 1fr;gap:14px}
+  .job .when{grid-column:2;padding-top:0;order:-1}
+  .job::before{grid-row:1 / span 2}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .stat{flex:1 1 50%;border-bottom:1px solid var(--line)}
+  .stat:nth-child(2n){border-right:0}
+  .stat:nth-last-child(-n+2){border-bottom:0}
+  section{padding:64px 0}
+  .hero{padding:48px 0 56px}
+  .head-cta{display:none}
+  .card{padding:20px}
+  .card-foot{flex-direction:column;align-items:flex-start;gap:12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top">SA</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#about"><span class="n">01.</span>About</a>
+      <a href="#skills"><span class="n">02.</span>Skills</a>
+      <a href="#work"><span class="n">03.</span>Work</a>
+      <a href="#experience"><span class="n">04.</span>Experience</a>
+      <a href="#contact"><span class="n">05.</span>Contact</a>
+    </nav>
+    <a class="head-cta" href="resume.pdf">Résumé</a>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="name">
+    <div class="wrap">
+      <p class="eyebrow">Hi, my name is</p>
+      <h1 id="name">Shubham Awasthi.</h1>
+      <p class="role">I build backend systems that take the load.</p>
+      <p class="blurb">Software Development Engineer II at Aakash Educational Services in Noida. Three years in Java and Spring&nbsp;Boot &mdash; microservices, secure REST APIs, Kafka and Redis, serving 60K+ requests a day.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work">View my work</a>
+        <a class="btn" href="resume.pdf">Download r&eacute;sum&eacute;&nbsp;&#8595;</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>3+</b><span>Years experience</span></div>
+        <div class="stat"><b>60K+</b><span>Daily API requests</span></div>
+        <div class="stat"><b>~40%</b><span>DB load reduced</span></div>
+        <div class="stat"><b>600+</b><span>DSA problems solved</span></div>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/ShubhamAwasthi07" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/shubham-awasthi-07s/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:lkoshubham98@gmail.com">Email</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">01.</span><h2 id="about-h">About</h2><span class="rule"></span></div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>I&rsquo;m a backend engineer in Noida, currently an <strong>SDE II at Aakash Educational Services</strong>. I work in Java and Spring Boot, designing the REST APIs and microservices that carry <strong>60K+ requests a day</strong> across the platform.</p>
+          <p>Most of my work sits where correctness meets load. OAuth2 and JWT on every endpoint with role-based access control. Redis caching that took <strong>~40% off database load</strong>. Kafka for event-driven notifications so services stop depending on each other. Scheduled jobs that removed <strong>30% of the manual work</strong> in our payment workflows.</p>
+          <p>The piece I&rsquo;m proudest of is the <strong>Faculty Hiring Portal</strong> &mdash; I designed its database schema and API structure from scratch, and 20,000&ndash;25,000 teacher applicants came through it in its first month live.</p>
+          <p>Outside feature work I keep at the fundamentals: <strong>600+ DSA problems</strong> solved across LeetCode and GeeksforGeeks, and a standing interest in system design &mdash; HLD, LLD, and what actually keeps a service up when traffic is not polite.</p>
+        </div>
+        <aside class="facts">
+          <h3>At a glance</h3>
+          <dl>
+            <dt>Based in</dt><dd>Noida, Uttar Pradesh</dd>
+            <dt>Currently</dt><dd>SDE II, Aakash Educational Services</dd>
+            <dt>Experience</dt><dd>3+ years</dd>
+            <dt>Focus</dt><dd>Backend, microservices, distributed systems</dd>
+            <dt>Core stack</dt><dd>Java &middot; Spring Boot &middot; Kafka &middot; Redis</dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">02.</span><h2 id="skills-h">Skills</h2><span class="rule"></span></div>
+
+      <div class="skill-group">
+        <h3>Language &amp; core</h3>
+        <ul class="chips">
+          <li class="chip">Java</li><li class="chip">OOP</li><li class="chip">Collections</li>
+          <li class="chip">Multithreading</li><li class="chip">SQL</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Backend</h3>
+        <ul class="chips">
+          <li class="chip">Spring Boot</li><li class="chip">Microservices</li><li class="chip">REST APIs</li>
+          <li class="chip">Spring Security</li><li class="chip">JWT</li><li class="chip">OAuth2</li>
+          <li class="chip">Hibernate</li><li class="chip">JPA</li><li class="chip">Node.js</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Distributed systems</h3>
+        <ul class="chips">
+          <li class="chip">Apache Kafka</li><li class="chip">Redis</li><li class="chip">AWS SQS</li>
+          <li class="chip">Event-driven architecture</li><li class="chip">Rate limiting</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>System design</h3>
+        <ul class="chips">
+          <li class="chip">HLD</li><li class="chip">LLD</li><li class="chip">Design patterns</li>
+          <li class="chip">API Gateway</li><li class="chip">Fault tolerance</li><li class="chip">Scalable system design</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>AI &amp; integrations</h3>
+        <ul class="chips">
+          <li class="chip">OpenAI API</li><li class="chip">Mettl Assessment API</li><li class="chip">Async AI processing</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Databases</h3>
+        <ul class="chips">
+          <li class="chip">MySQL</li><li class="chip">PostgreSQL</li><li class="chip">MongoDB</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>DevOps &amp; cloud</h3>
+        <ul class="chips">
+          <li class="chip">Docker</li><li class="chip">Jenkins</li><li class="chip">CI/CD</li>
+          <li class="chip">AWS EC2</li><li class="chip">AWS S3</li><li class="chip">Git</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Testing &amp; monitoring</h3>
+        <ul class="chips">
+          <li class="chip">JUnit</li><li class="chip">Mockito</li><li class="chip">Integration testing</li><li class="chip">SLF4J</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">03.</span><h2 id="work-h">Selected work</h2><span class="rule"></span></div>
+      <div class="projects">
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Faculty Hiring Portal</h3>
+            <span class="badge">20K&ndash;25K applicants in month one</span>
+          </div>
+          <p>End-to-end hiring platform for teaching staff at Aakash: application tracking, interview scheduling, online assessments and multi-level approval workflows.</p>
+          <p class="built"><b>What I built:</b> the database schema and API structure, from scratch. I modelled the full applicant lifecycle, wired in the Mettl Assessment API for online tests, and built the multi-level approval flow that routes each candidate through the right reviewers.</p>
+          <div class="card-foot">
+            <ul class="stack"><li>Spring Boot</li><li>MongoDB</li><li>Mettl API</li><li>REST</li></ul>
+            <span class="card-note">Internal product &middot; Aakash</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>MockMind &mdash; AI mock interview platform</h3>
+          </div>
+          <p>Backend for AI-run mock interviews over voice and text. OpenAI generates the questions as the session goes, then writes the evaluation report afterwards.</p>
+          <p class="built"><b>What I built:</b> the whole backend. Interview processing runs asynchronously through an AWS SQS queue so a slow model call never blocks the request; Redis holds session state between turns; Auth, Interview and Evaluation are each secured with JWT plus company token-based API access.</p>
+          <div class="card-foot">
+            <ul class="stack"><li>Spring Boot</li><li>OpenAI API</li><li>Redis</li><li>AWS SQS</li><li>MySQL</li></ul>
+            <div class="card-links"><a href="https://github.com/ShubhamAwasthi07" target="_blank" rel="noopener">Code&nbsp;&#8599;</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Crystal Live Teaching Platform</h3>
+            <span class="badge">Engineering Hero Award</span>
+          </div>
+          <p>Live teaching platform at Aakash with real-time, low-latency classroom streaming.</p>
+          <p class="built"><b>What I built:</b> the backend APIs and the Agora SDK integration behind the live streaming path, plus the real-time classroom services on Node.js and WebSockets. The work won Aakash&rsquo;s Engineering Hero Award.</p>
+          <div class="card-foot">
+            <ul class="stack"><li>Node.js</li><li>WebSockets</li><li>MongoDB</li><li>Agora SDK</li></ul>
+            <span class="card-note">Internal product &middot; Aakash</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Movie ticket booking backend</h3>
+          </div>
+          <p>A BookMyShow-inspired booking service: seat allocation, user management and admin APIs.</p>
+          <p class="built"><b>What I built:</b> the full service on JPA/Hibernate, with global exception handling and one standardized response format across every endpoint, so clients get the same shape back whether a call succeeds or fails.</p>
+          <div class="card-foot">
+            <ul class="stack"><li>Spring Boot</li><li>Hibernate</li><li>JPA</li><li>MySQL</li></ul>
+            <div class="card-links"><a href="https://github.com/ShubhamAwasthi07" target="_blank" rel="noopener">Code&nbsp;&#8599;</a></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">04.</span><h2 id="exp-h">Experience</h2><span class="rule"></span></div>
+      <ol class="jobs">
+
+        <li class="job">
+          <p class="when">Nov 2025 &mdash; Present</p>
+          <div>
+            <h3>Software Development Engineer II <span class="at">&middot; Aakash Educational Services</span></h3>
+            <ul class="bullets">
+              <li>Engineered production-grade REST APIs in Spring Boot handling <b>60K+ daily requests</b>, with OAuth2/JWT authentication and role-based access control on every endpoint.</li>
+              <li>Designed the DB schema and API structure for the Faculty Hiring Portal from scratch &mdash; application tracking, interview scheduling, online assessments and multi-level approvals &mdash; now used by 20K&ndash;25K+ teacher applicants.</li>
+              <li>Implemented Redis caching, cutting database load by <b>~40%</b> and improving p95 response time on high-traffic endpoints.</li>
+              <li>Automated payment workflows with Spring Scheduler cron jobs, removing <b>30%</b> of manual intervention and improving transactional reliability.</li>
+              <li>Integrated Kafka event-driven notifications for payment-status updates, decoupling services and improving system resilience.</li>
+            </ul>
+            <ul class="stack"><li>Spring Boot</li><li>MongoDB</li><li>Redis</li><li>Kafka</li><li>OAuth2</li><li>Mettl API</li></ul>
+          </div>
+        </li>
+
+        <li class="job">
+          <p class="when">Sep 2023 &mdash; Nov 2025</p>
+          <div>
+            <h3>Software Development Engineer I <span class="at">&middot; Aakash Educational Services</span></h3>
+            <ul class="bullets">
+              <li>Built the real-time classroom backend on Node.js, WebSockets and MongoDB, powering live class features with low-latency communication.</li>
+              <li>Architected REST APIs on a layered Spring Boot architecture; optimized database queries and logging, improving system performance by <b>~40%</b>.</li>
+            </ul>
+            <ul class="stack"><li>Node.js</li><li>WebSockets</li><li>MongoDB</li><li>Spring Boot</li></ul>
+          </div>
+        </li>
+
+      </ol>
+
+      <div class="extras">
+        <div class="extra">
+          <h3>Education</h3>
+          <p class="deg">B.Tech, Computer Science &amp; Engineering</p>
+          <p class="sub">Dr. A.P.J. Abdul Kalam Technical University, Lucknow</p>
+          <p class="meta">2019 &ndash; 2023 &middot; GPA 8.79 / 10</p>
+        </div>
+        <div class="extra">
+          <h3>Recognition</h3>
+          <ul class="awards">
+            <li><b>Engineering Hero Award</b>, Aakash AESL &mdash; for backend API development, Agora SDK integration and real-time low-latency streaming on the Crystal Live Teaching Platform.</li>
+            <li><b>600+ DSA problems</b> solved on LeetCode and GeeksforGeeks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="resume-line"><a href="resume.pdf">Download full r&eacute;sum&eacute;&nbsp;&#8595;</a></p>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <span class="num">05. What&rsquo;s next</span>
+      <h2 id="contact-h">Get in touch</h2>
+      <p>I&rsquo;m open to backend and distributed systems roles, and happy to talk through anything above. My inbox is the fastest way to reach me.</p>
+      <a class="btn btn-primary" href="mailto:lkoshubham98@gmail.com">lkoshubham98@gmail.com</a>
+      <div class="socials" style="justify-content:center">
+        <a href="https://github.com/ShubhamAwasthi07" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/shubham-awasthi-07s/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="resume.pdf">R&eacute;sum&eacute;</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>Designed &amp; built by Shubham Awasthi</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var head = document.getElementById('siteHead');
+  var onScroll = function(){
+    head.classList.toggle('is-stuck', window.scrollY > 8);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+})();
+</script>
+</body>
+</html>
